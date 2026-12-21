@@ -276,15 +276,15 @@ dialog::backdrop{background:rgba(5,8,20,.6)}
   <div class="wrap">
     <div>
       <h2>Lab videos</h2>
-      <p>23 recorded Microsoft Entra ID labs, from MFA and Conditional Access to PIM and access reviews. Pick any lab and watch the walkthrough.</p>
+      <p>24 recorded Microsoft Entra ID labs, from MFA and Conditional Access to PIM and access reviews. Pick any lab and watch the walkthrough.</p>
     </div>
-    <a class="btn" href="#videos">Browse all 23 videos</a>
+    <a class="btn" href="#videos">Browse all 24 videos</a>
   </div>
 </section>
 <section id="videos">
   <div class="wrap">
     <div class="vhead"><h2>Lab videos</h2><a class="back" href="#top">← Back to home</a></div>
-    <p class="lede">23 recorded Microsoft Entra ID labs using fictional users. Click any lab to watch it.</p>
+    <p class="lede">24 recorded Microsoft Entra ID labs using fictional users. Click any lab to watch it.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter videos"></div>
     <div class="vids" id="vids"></div>
   </div>
@@ -457,7 +457,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         ['Identity governance',['Access packages with manager approval and 90-day time-bound assignments','Quarterly access reviews that auto-remove unreviewed access at day 15','Guest governance that removes inactive external users after 60 days']],
         ['Monitoring',['Exported sign-in and audit logs to Log Analytics, extending the investigation window from 90 days to 12 months','Weekly sign-in review and monthly audit review cadence']]]},
     {k:'Identity lab', h:'Microsoft Entra ID Labs', g:'Recorded, step-by-step identity administration labs',
-     p:'23 recorded labs covering MFA, Conditional Access, PIM, app registration and consent, entitlement management, access reviews, external user lifecycle, and identity monitoring.',
+     p:'24 recorded labs covering MFA, Conditional Access, PIM, app registration and consent, entitlement management, access reviews, external user lifecycle, and identity monitoring.',
      t:['Entra ID','PIM','Access Reviews','Entitlement Management','B2B'],
      o:'A series of hands-on Microsoft Entra ID labs using fictional users. I recorded every lab so a hiring manager can watch the work, not just read about it.',
      st:[['23','recorded labs'],['7','identity areas covered']],
@@ -572,6 +572,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     ['Federation and apps','Add a federated identity provider','Connected an external identity provider and applied Conditional Access to external users.','xF25Zrieqdc'],
     ['Federation and apps','Register an application','Registered an app with redirect URIs and account types for secure authentication.','SUfG0xKWa9A'],
     ['Federation and apps','Grant tenant-wide admin consent','Reviewed requested permissions and granted consent on behalf of the organization.','h12WoZ_TXH8'],
+    ['Federation and apps','OAuth 2.0 and OpenID Connect app','Configured an enterprise application with OAuth 2.0 and OIDC for token-based sign-in without exposing user credentials.','li:7487636206789419008'],
     ['Federation and apps','Access management for apps','Assigned users and groups to apps, configured app roles, and applied review settings.','V3GJiZfySD0'],
     ['Identity governance','Entitlement management catalog','Built a catalog with access packages and resource roles for automated access requests.','XY-syeBJZJA'],
     ['Identity governance','Terms of use and acceptance reporting','Assigned a terms of use policy and tracked user acceptance for compliance.','5qSrbLW8z1A'],
@@ -615,10 +616,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     player.replaceChildren(msg, f);
     if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open','');
   };
+  const playLab = ([c,t,d,id]) => {
+    if (id.startsWith('li:')) { const u = id.slice(3);
+      playVideo(c, t, d, `https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:${u}?compact=1`, `https://www.linkedin.com/feed/update/urn:li:ugcPost:${u}/`, 'LinkedIn', '4/3'); return; }
+    playVideo(c, t, d, `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${id}`, 'YouTube');
+  };
   vids.addEventListener('click', e => {
     const b = e.target.closest('.vt'); if (!b) return;
-    const [c,t,d,id] = videos[+b.dataset.i];
-    playVideo(c, t, d, `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${id}`, 'YouTube');
+    playLab(videos[+b.dataset.i]);
   });
   document.getElementById('dbody').addEventListener('click', e => {
     if (!e.target.closest('.lab-vid')) return;
@@ -652,7 +657,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     const b = e.target.closest('button.tool'); if (!b) return;
     if (b.dataset.k === 'p') { open(+b.dataset.r); return; }
     const v = videos.find(x => x[3] === b.dataset.r); if (!v) return;
-    playVideo(v[0], v[1], v[2], `https://www.youtube-nocookie.com/embed/${v[3]}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${v[3]}`, 'YouTube');
+    playLab(v);
   });
   addEventListener('hashchange', route);
   route();
