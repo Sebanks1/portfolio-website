@@ -207,6 +207,8 @@ dialog::backdrop{background:rgba(5,8,20,.6)}
 .note{font-size:14px;color:var(--mute);margin-top:20px}
 .docbtn{display:inline-flex;align-items:center;gap:8px;margin:16px 10px 0 0;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#fff;color:var(--blue);font:600 15px Inter,sans-serif;cursor:pointer}
 .docbtn:hover{background:#e6ecff}
+.docbtn.old{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.docbtn.old:hover{background:rgba(255,255,255,.12)}
 .docsoon{display:inline-block;margin:16px 10px 0 0;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.14);color:#dbe3ff;font-size:14px;font-weight:500}
 #docdlg{width:min(1000px,calc(100% - 16px));height:calc(100% - 24px);max-height:none}
 #docdlg[open]{display:flex;flex-direction:column}
@@ -449,18 +451,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      st:[['23','recorded labs'],['7','identity areas covered']],
      b:[['What the labs cover',['Authentication and access control: MFA, MFA registration, SSPR, risk policies, and Conditional Access','Privileged access: PIM for Azure resource roles and Microsoft Entra roles','Federation and app access: federated identity providers, app registration, admin consent, and app access management','Identity governance: catalogs and access packages, terms of use, external user lifecycle, and access reviews','Monitoring: KQL queries in Microsoft Sentinel and Identity Secure Score','User, group, and external collaboration management']]],
      v:[['Watch the lab videos','#videos']]},
-    {k:'Case study', h:'Identity and Access Governance Case Study', docs:[{t:'Version 2.0: Identity RMF',soon:1},{t:'Version 1.0: RMF Process Case Study',key:'rmf-v1',n:25}], g:'Applying the RMF to a Moderate-impact system',
-     p:'Walks a fictional system through the NIST Risk Management Framework with a focus on identity: access control, identification and authentication, and audit controls, carried through to a POA&M and authorization package.',
-     t:['NIST RMF','SP 800-53 AC / IA / AU','POA&M','ATO'],
-     o:'Written for a fictional client, Winterfell Cyber Solutions, and its Moderate-impact system, WatchGuard. The case study carries the system through all six RMF steps with identity and access controls at the center.',
-     st:[['6','RMF steps completed'],['30 to 6','vulnerability findings after remediation']],
-     b:[['The RMF lifecycle',['Categorize: rated the system Moderate impact under FIPS 199','Select: chose and tailored NIST SP 800-53 controls, led by Access Control, Identification and Authentication, and Audit','Implement and assess: documented each control and compared scan results before and after remediation','Authorize: assembled the SSP, SAR, POA&M, and ATO package','Monitor: defined continuous monitoring for the authorized system']]]},
-    {k:'Case study', h:'NIST Risk Assessment', docs:[{t:'Version 2.0: Identity Risk Assessment',soon:1},{t:'Version 1.0: NIST Risk Assessment',key:'risk',n:8}], g:'SP 800-30 risk assessment and risk register',
-     p:'Identified and rated 5 risks to a fictional system, including a high risk for excessive access privileges, with treatment plans tied to access governance controls.',
-     t:['NIST SP 800-30','Risk Register','Least Privilege'],
-     o:'A NIST SP 800-30 risk assessment of the same fictional WatchGuard system, producing a risk register that leadership could act on.',
-     st:[['5','risks identified and rated'],['1','high risk: excessive access privileges']],
-     b:[['What it covers',['Threat and vulnerability identification for the system','Likelihood and impact ratings for each risk','A risk register with a treatment plan for every entry, tying the high-rated access risk to least privilege and access review controls']]]},
+    {k:'Case study', h:'IAM Risk and Control Case Study', docs:[{t:'Version 2.0: Case Study',key:'case-v2',n:11},{t:'System Security Plan',key:'ssp',n:4},{t:'Security Assessment Report',key:'sar',n:5},{t:'ATO Letter',key:'ato',n:1},{t:'Version 1.0: RMF Process Case Study',key:'rmf-v1',n:25}], g:'Applying the RMF to WatchGuard, a Moderate-impact system',
+     p:'Mapped 7 identity risks to 12 NIST SP 800-53 AC, IA, and AU controls, tested each with SP 800-53A methods, and carried 4 findings through a POA&M to an ATO with conditions.',
+     t:['NIST RMF','SP 800-53 AC / IA / AU','SP 800-53A','POA&M','ATO'],
+     o:'Version 2.0 refocuses the original RMF case study on identity risk and control for a fictional client, Winterfell Cyber Solutions, and its Moderate-impact system, WatchGuard. The full authorization package is included: the case study, System Security Plan, Security Assessment Report, and ATO letter.',
+     st:[['7','identity risks, 3 rated High'],['12','controls tested, 8 Satisfied'],['4','findings tracked in the POA&M'],['ATO','granted with conditions']],
+     b:[['The RMF lifecycle',['Categorize: rated WatchGuard and each identity component Moderate under FIPS 199','Select: chose 12 controls from the SP 800-53B Moderate baseline so every identity risk has a control that reduces it','Implement: documented a system-specific implementation statement for each control in the SSP','Assess: tested each control with SP 800-53A examine, interview, and test methods','Authorize: packaged the SSP, SAR, risk register, and POA&M for an ATO with conditions','Monitor: defined 7 identity key risk indicators with escalation thresholds']],
+        ['Findings',['F-01: contractor accounts stayed enabled 4 to 11 days after termination (AC-2(3), High)','F-02: administrators could approve their own admin access (AC-5, Moderate)','F-03: a privilege review closed with 6 entitlements never reviewed (AC-6(7), High)','F-04: 3 service accounts had non-expiring passwords outside the vault (IA-5, Moderate)']]]},
+    {k:'Case study', h:'Identity Risk Assessment Plan', docs:[{t:'Version 2.0: Identity Risk Assessment Plan',key:'risk-v2',n:5},{t:'Version 1.0: NIST Risk Assessment',key:'risk',n:8}], g:'NIST SP 800-30 plan for identity and access risk',
+     p:'Plans a NIST SP 800-30 assessment of 7 identity risk areas, from leaver accounts to standing admin rights, each mapped to AC, IA, and AU controls and tracked through key risk indicators.',
+     t:['NIST SP 800-30','Identity Risk','Risk Register','Continuous Monitoring'],
+     o:'Version 2.0 narrows the original WatchGuard risk assessment to identity and access, aligning it with the IAM Risk and Control Case Study. It defines the scope, evidence sources, risk model, owners, and monitoring schedule for each identity risk.',
+     st:[['7','identity risk areas mapped to controls'],['6','identity components in scope'],['4','step NIST SP 800-30 process']],
+     b:[['Identity risk areas',['Excessive access privileges kept from past roles','Leaver accounts that stay enabled after termination','Standing administrator rights with no approval or time limit','MFA not enforced on every sign-in path','Separation of duties conflicts in access approval','Service account passwords that never rotate','Privileged activity logs that are collected but not reviewed']],
+        ['Evidence sources',['User and group access exports, HR termination and transfer records','Privileged role assignments, Conditional Access and MFA settings','Access review history, service account inventory, sign-in and audit logs, and interviews']]]},
     {k:'Identity lab', h:'Active Directory with PowerShell', g:'Scripted directory build and account review',
      p:'Deployed AD DS with DNS on Windows Server, then scripted OUs, user accounts, and department security groups with PowerShell and queried accounts and group memberships to surface unused accounts for removal.',
      t:['Active Directory','PowerShell','Group Policy','Windows Server'],
@@ -500,7 +504,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     document.getElementById('dtag').textContent = c.g;
     document.getElementById('ddoc').innerHTML = (c.docs || []).map((d, j) => d.soon
       ? `<span class="docsoon">${esc(d.t)} (coming soon)</span>`
-      : `<button type="button" class="docbtn" data-i="${i}" data-j="${j}">${esc(d.t)} (${d.n} pages) →</button>`).join('');
+      : `<button type="button" class="docbtn${/^Version 1\.0/.test(d.t)?' old':''}" data-i="${i}" data-j="${j}">${esc(d.t)} (${d.n} page${d.n===1?'':'s'}) →</button>`).join('');
     document.getElementById('dbody').innerHTML =
       `<p>${esc(c.o)}</p>` +
       (c.f ? `<h4>How I built it</h4><ol class="flow">${c.f.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ol>` : '') +
@@ -522,7 +526,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   document.getElementById('ddoc').addEventListener('click', e => {
     const b = e.target.closest('.docbtn'); if (!b) return;
     const c = projects[+b.dataset.i], d = c.docs[+b.dataset.j], key = d.key, n = d.n;
-    document.getElementById('docmeta').textContent = `${c.h} · ${n} pages`;
+    document.getElementById('docmeta').textContent = `${c.h} · ${n} page${n===1?'':'s'}`;
     document.getElementById('doctitle').textContent = d.t;
     pages.innerHTML = Array.from({length:n}, (_, k) => `<img src="docs/${key}/page-${String(k+1).padStart(2,'0')}.jpg" alt="${esc(c.h)}, page ${k+1}" loading="lazy" width="1275" height="1650">`).join('');
     pages.scrollTop = 0;
