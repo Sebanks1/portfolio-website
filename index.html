@@ -417,7 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <dialog id="vdlg" aria-labelledby="vtitle">
     <div class="dhead"><span id="vcat"></span><h3 id="vtitle"></h3><p id="vdesc"></p><button class="x" id="vclose" aria-label="Close">×</button></div>
-    <div class="dbody"><div class="player" id="player"></div><div class="links"><a id="vlink" href="#" target="_blank" rel="noopener">Open on YouTube →</a></div></div>
+    <div class="dbody"><div class="player" id="player"></div><div class="links"><a id="vlink" href="#" target="_blank" rel="noopener">Open on YouTube →</a><a id="vdoc" href="#" target="_blank" rel="noopener" hidden>Read the lab document (PDF) →</a></div></div>
   </dialog>
 
 <dialog id="docdlg" aria-labelledby="doctitle">
@@ -572,8 +572,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     ['Federation and apps','Add a federated identity provider','Connected an external identity provider and applied Conditional Access to external users.','xF25Zrieqdc'],
     ['Federation and apps','Register an application','Registered an app with redirect URIs and account types for secure authentication.','SUfG0xKWa9A'],
     ['Federation and apps','Grant tenant-wide admin consent','Reviewed requested permissions and granted consent on behalf of the organization.','h12WoZ_TXH8'],
-    ['Federation and apps','SAML 2.0 single sign-on','Set up SAML SSO between Entra ID and a test service provider, from claims and the signing certificate to a successful test sign-in.','fk7vCcdimlk'],
-    ['Federation and apps','OAuth 2.0 and OIDC app registration','Registered a single-tenant app with a time-limited secret, least-privilege permissions, admin consent, and ID token claims.','ivITmauDFIA'],
+    ['Federation and apps','SAML 2.0 single sign-on','Set up SAML SSO between Entra ID and a test service provider, from claims and the signing certificate to a successful test sign-in.','fk7vCcdimlk','docs/files/SAML_SSO_Enterprise_Application_Lab.pdf'],
+    ['Federation and apps','OAuth 2.0 and OIDC app registration','Registered a single-tenant app with a time-limited secret, least-privilege permissions, admin consent, and ID token claims.','ivITmauDFIA','docs/files/OAuth_OIDC_App_Registration_Lab.pdf'],
     ['Federation and apps','Access management for apps','Assigned users and groups to apps, configured app roles, and applied review settings.','V3GJiZfySD0'],
     ['Identity governance','Entitlement management catalog','Built a catalog with access packages and resource roles for automated access requests.','XY-syeBJZJA'],
     ['Identity governance','Terms of use and acceptance reporting','Assigned a terms of use policy and tracked user acceptance for compliance.','5qSrbLW8z1A'],
@@ -600,7 +600,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     vids.querySelectorAll('.vt').forEach(v => v.hidden = b.dataset.c !== 'All' && v.dataset.c !== b.dataset.c);
   });
   const vdlg = document.getElementById('vdlg'), player = document.getElementById('player');
-  const playVideo = (c, t, d, src, href, site, ratio) => {
+  const playVideo = (c, t, d, src, href, site, ratio, doc) => {
+    const vd = document.getElementById('vdoc');
+    vd.hidden = !doc; vd.style.display = doc ? '' : 'none'; vd.href = doc || '#';
     document.getElementById('vcat').textContent = c;
     document.getElementById('vtitle').textContent = t;
     document.getElementById('vdesc').textContent = d;
@@ -617,10 +619,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     player.replaceChildren(msg, f);
     if (vdlg.showModal) vdlg.showModal(); else vdlg.setAttribute('open','');
   };
-  const playLab = ([c,t,d,id]) => {
+  const playLab = ([c,t,d,id,doc]) => {
     if (id.startsWith('li:')) { const u = id.slice(3);
       playVideo(c, t, d, `https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:${u}?compact=1`, `https://www.linkedin.com/feed/update/urn:li:ugcPost:${u}/`, 'LinkedIn', '4/3'); return; }
-    playVideo(c, t, d, `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${id}`, 'YouTube');
+    playVideo(c, t, d, `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, `https://www.youtube.com/watch?v=${id}`, 'YouTube', '', doc);
   };
   vids.addEventListener('click', e => {
     const b = e.target.closest('.vt'); if (!b) return;
